@@ -1,0 +1,161 @@
+==================================================
+DAY 01: JAVASCRIPT BASICS
+==================================================
+
+CONCEPTS AND IMPORTANT DEFINITIONS:
+
+1. JavaScript
+A programming language used in the browser (React) and on the
+server (Node.js). It is dynamically typed: a variable's type is
+decided at runtime.
+
+2. var, let, const
+These are used to declare variables.
+- var   : old way, function scoped
+- let   : block scoped, value can change
+- const : block scoped, cannot be reassigned
+Tip: use const by default. Use let when the value must change.
+
+3. Scope
+Scope means "variable kahan tak use ho sakta hai".
+- Global   : usable everywhere
+- Function : usable only inside the function
+- Block    : usable only inside { }
+
+4. Hoisting
+JavaScript registers declarations before running the code.
+- var is hoisted with value undefined.
+- let and const are hoisted but cannot be used before their line.
+  This gap is called TDZ (Temporal Dead Zone).
+- Function declarations are hoisted completely.
+
+5. Closure
+A function remembers the variables of its outer function, even
+after the outer function has finished.
+
+6. Arrow function
+A shorter way to write a function. It has no own "this".
+
+
+PRACTICAL EXAMPLES AND CODE:
+
+// Scope
+if (true) {
+  var a = 1;
+  let b = 2;
+}
+console.log(a);          // 1
+console.log(b);          // ReferenceError
+
+// Hoisting (run each example separately)
+console.log(x);          // undefined
+var x = 5;
+
+console.log(y);          // ReferenceError (TDZ)
+let y = 5;
+
+greet();                 // Hello
+function greet() { console.log("Hello"); }
+
+// const with object
+const user = { name: "Sonu" };
+user.name = "Amit";      // allowed (changing property)
+user = {};               // TypeError (reassigning)
+
+// Arrow function
+const add = (a, b) => a + b;
+
+// Closure
+function makeCounter() {
+  let count = 0;
+  return function () {
+    count++;
+    return count;
+  };
+}
+const counter = makeCounter();
+console.log(counter());  // 1
+console.log(counter());  // 2
+
+
+IMPORTANT DIFFERENCES:
+
+Point          var            let            const
+Scope          Function       Block          Block
+Reassign       Yes            Yes            No
+Redeclare      Yes            No             No
+Before line    undefined      Error          Error
+
+== vs ===
+== converts types before comparing: 5 == "5" is true
+=== checks type and value:         5 === "5" is false
+
+
+INTERVIEW QUESTIONS AND ANSWERS:
+
+Q1. Difference between var, let and const?
+A. var is function scoped. let and const are block scoped.
+const cannot be reassigned.
+
+Q2. What is hoisting?
+A. Declarations are processed before execution. var gives
+undefined before its line. let and const give an error.
+
+Q3. What is a closure? Where is it used?
+A. An inner function that remembers outer variables. Used for
+private data, counters and callbacks.
+
+Q4. Can we change a const array?
+A. Yes, we can push or edit items. We cannot assign a new array.
+
+Q5. What is the output?
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+A. 3 3 3, because all callbacks share one i. With let, the
+output is 0 1 2, because each loop gets a new i.
+
+
+COMMON MISTAKES:
+
+- Saying "let and const are not hoisted". They are, but stay in TDZ.
+- Thinking const makes an object unchangeable.
+- Using var inside loops with callbacks.
+
+
+PRACTICE QUESTIONS (try before asking for answers):
+
+P1. Output?
+    let a = 10;
+    { let a = 20; console.log(a); }
+    console.log(a);
+
+P2. O/p?
+    console.log(sum(2, 3));
+    console.log(mul(2, 3));
+    function sum(a, b) { return a + b; }
+    var mul = (a, b) => a * b;
+
+P3. Write a function createBank(balance) that returns deposit()
+    and getBalance(). balance must not be accessible from outside.
+
+P4. Write once(fn): fn should run only the first time.
+
+P5. A button click count must be saved without a global variable.
+    Which concept will you use, and why?
+
+
+QUICK REVISION:
+
+- const first, let if value changes, avoid var.
+- var = function scope. let/const = block scope.
+- TDZ = time before let/const line is reached.
+- Closure = function + remembered outer variables.
+- Prefer === over ==.
+
+
+
+... practice completed
+===============================================
+END OF DAY 01
+================================================
