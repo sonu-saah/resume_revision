@@ -159,3 +159,157 @@ QUICK REVISION:
 ===============================================
 END OF DAY 01
 ================================================
+==================================================
+DAY 02: ASYNC JAVASCRIPT
+==================================================
+
+CONCEPTS AND IMPORTANT DEFINITIONS:
+
+1. Synchronous vs Asynchronous
+JavaScript is single-threaded: it runs one line of code at a time.
+Synchronous code waits for each task to finish. Asynchronous code
+starts a slow task (API call, timer) and moves ahead.
+
+2. Callback
+A function passed to another function, to be called later.
+Many nested callbacks make "callback hell".
+
+3. Promise
+An object for a result that will come later. It has 3 states:
+pending, fulfilled, rejected. Handle it with then, catch, finally.
+
+4. async / await
+A cleaner way to use promises. An async function always returns a
+promise. await pauses that function only, not the whole program.
+
+5. Event loop
+When the call stack is empty, the event loop takes waiting
+callbacks and runs them.
+Order: synchronous code -> microtasks (promises)
+       -> macrotasks (setTimeout)
+
+
+PRACTICAL EXAMPLES AND CODE:
+
+// Callback
+function getUser(callback) {
+  setTimeout(() => callback("Sonu"), 1000);
+}
+getUser((name) => console.log(name));
+
+// Promise
+const checkMarks = (marks) =>
+  new Promise((resolve, reject) => {
+    if (marks >= 40) resolve("Pass");
+    else reject(new Error("Fail"));
+  });
+
+checkMarks(70)
+  .then((result) => console.log(result))
+  .catch((err) => console.log(err.message));
+
+// async/await with fetch
+async function loadUser() {
+  try {
+    const res = await fetch(
+      "https://jsonplaceholder.typicode.com/users/1"
+    );
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const user = await res.json();
+    console.log(user.name);
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+loadUser();
+
+// Output order
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");
+// A D C B
+
+
+IMPORTANT DIFFERENCES:
+
+Promise.all        : all must pass; fails on first rejection
+Promise.allSettled : waits for all; gives every result
+Promise.race       : first one to settle (pass or fail)
+Promise.any        : first one to pass
+
+
+INTERVIEW QUESTIONS AND ANSWERS:
+
+Q1. JavaScript is single-threaded. How is it asynchronous?
+A. The browser or Node.js handles slow tasks. The event loop runs
+their callbacks when the call stack is free.
+
+Q2. What is a promise?
+A. An object showing the future success or failure of an async
+task.
+
+Q3. Why use async/await?
+A. Code is easier to read, and errors can be handled with
+try/catch.
+
+Q4. Which runs first, a promise callback or setTimeout 0?
+A. The promise callback, because microtasks have priority.
+
+Q5. How do you run two API calls together?
+A. Use Promise.all when they do not depend on each other:
+const [a, b] = await Promise.all([getA(), getB()]);
+
+
+COMMON MISTAKES:
+
+- Forgetting await, so you get a Promise instead of the data.
+- Thinking fetch rejects on 404. It does not; check res.ok.
+- Using await inside forEach. forEach does not wait; use for...of.
+
+
+PRACTICE QUESTIONS:
+
+P1. Output?
+    async function test() {
+      console.log(1);
+      await null;
+      console.log(2);
+    }
+    console.log(3);
+    test();
+    console.log(4);
+
+P2. Output?
+    setTimeout(() => console.log("X"), 0);
+    Promise.resolve()
+      .then(() => console.log("Y"))
+      .then(() => console.log("Z"));
+
+P3. Write delay(ms) that returns a promise, then print "Done"
+    after 2 seconds using await.
+
+P4. Fetch users 1, 2 and 3 together and print their names.
+
+P5. One of three API calls fails, but you still want the other
+    two results. What will you use?
+
+
+QUICK REVISION:
+
+- Promise states: pending, fulfilled, rejected.
+- await works inside async functions and ES modules.
+- Order: sync, then promises, then timers.
+- Use try/catch with await.
+
+
+INTERVIEW EXPLANATION:
+
+"JavaScript runs on a single thread. Slow work like timers and
+network calls is handled outside the call stack. When it finishes,
+the callback waits in a queue, and the event loop runs it when the
+stack is empty. Promise callbacks run before timer callbacks."
+
+==================================================
+END OF DAY 02
+==================================================
